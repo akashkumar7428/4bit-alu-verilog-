@@ -1,0 +1,10 @@
+# 4-bit ALU in Verilog
+
+Altrion Winter Cohort 01, VLSI track.
+
+| Week | Topic | Folder |
+|------|-------|--------|
+| 1 | Building blocks: full adder + 4-bit ripple-carry adder | [week1](week1/) |
+| 2 | The ALU | _coming soon_ |
+| 3 | Self-checking testbench | _coming soon_ |
+| 4 | Synthesize and present | _coming soon_ |
