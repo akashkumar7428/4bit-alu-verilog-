@@ -1,0 +1,18 @@
+VCD info: dumpfile dump.vcd opened for output.
+Pass 1: all 2048 input combinations, counting up
+Pass 2: all 2048 input combinations, counting down
+
+ op  | name | checks | mismatches
+-----+------+--------+-----------
+ 000 | ADD  |   512  |    0
+ 001 | SUB  |   512  |    0
+ 010 | AND  |   512  |    0
+ 011 | OR   |   512  |    0
+ 100 | XOR  |   512  |    0
+ 101 | SHL  |   512  |    0
+ 110 | SHR  |   512  |    0
+ 111 | RSVD |   512  |    0
+
+Total checks: 4096, mismatches: 0
+RESULT: PASS
+tb_alu.v:139: $finish called at 40960000 (1ps)
