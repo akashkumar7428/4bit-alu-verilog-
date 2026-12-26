@@ -15,7 +15,7 @@ module tb;
     reg  [3:0] a, b;
     reg        cin;
     wire [3:0] sum;
-    wire       cout;
+    wire       cout; 
 
     integer i, errors;
     reg [4:0] expected;   // 5 bits: {cout, sum}
