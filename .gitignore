@@ -1,3 +1,4 @@
 sim
 *.vcd
 .DS_Store
+*.dot

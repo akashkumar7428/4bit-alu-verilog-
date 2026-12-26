@@ -1,0 +1,24 @@
+# Week 4 - formally prove that the gates match the RTL.  Run:  yosys -s equiv.ys
+
+# "gold" = the RTL
+read_verilog ../week2/design.v
+hierarchy -top alu4
+proc
+flatten
+opt_clean
+rename alu4 gold
+design -stash rtl
+
+# "gate" = the synthesized netlist
+read_verilog netlist.v
+hierarchy -top alu4
+proc
+opt_clean
+rename alu4 gate
+design -stash gates
+
+# Join both to the same inputs and prove the outputs can never differ
+design -copy-from rtl   -as gold gold
+design -copy-from gates -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+sat -verify -prove-asserts miter

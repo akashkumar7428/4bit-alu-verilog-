@@ -1,0 +1,20 @@
+# Week 4 - synthesize the ALU. Run from this folder:  yosys -s synth.ys
+
+# 1. Keep the hierarchy: shows the cells in alu4, rca4 and full_adder
+read_verilog ../week2/design.v
+synth -top alu4
+check -assert
+tee -o synth_report.txt stat
+
+# 2. Flatten: one module, so gates are optimized across module boundaries
+design -reset
+read_verilog ../week2/design.v
+synth -flatten -top alu4
+delete t:$scopeinfo
+check -assert
+tee -a synth_report.txt stat
+# longest path, counted in gates
+tee -a synth_report.txt ltp -noff
+
+# 3. Save the gate-level netlist so it can be simulated
+write_verilog -noattr netlist.v

@@ -1,0 +1,19 @@
+# Week 4 - draw schematics (needs Graphviz). Run:  yosys -s schematic.ys
+
+# RTL view: adder, logic, shifts and multiplexers, before mapping to gates
+read_verilog ../week2/design.v
+hierarchy -top alu4
+proc
+opt_clean
+show -format svg -prefix schematic_rtl -notitle alu4
+
+# Gate view: one full adder after synthesis
+synth -top alu4
+show -format svg -prefix schematic_full_adder -notitle full_adder
+
+# Gate view: the whole ALU, flattened
+design -reset
+read_verilog ../week2/design.v
+synth -flatten -top alu4
+delete t:$scopeinfo
+show -format svg -prefix schematic_gates -notitle alu4
